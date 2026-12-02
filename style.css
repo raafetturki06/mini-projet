@@ -1,102 +1,16 @@
-body {
-    font-family: Arial; font-size: 15px; color: black; background-color: #f2f2f2; margin: 0;
-}
-header {
-    background-color: lightblue; color: navy; text-align: center; padding: 12px; border: 2px solid blue;
-}
-header h1 {
-    font-size: 28px; text-transform: uppercase; margin: 4px;
-}
-nav {
-    background-color: lightgray; padding: 8px; text-align: center; border: 1px solid gray;
-}
-nav ul {
-    list-style-type: none; margin: 0; padding: 0;
-}
-nav li {
-    display: inline-block; margin: 4px 10px;
-}
-nav a {
-    color: blue; font-weight: bold; text-decoration: underline;
-}
-main {
-    width: 88%; max-width: 960px; margin: 12px auto;
-}
-section {
-    background-color: white; padding: 14px; margin: 12px 0; border: 1px solid gray;
-}
-.gauche {
-    display: inline-block; width: 65%; vertical-align: top; margin: 0 2% 0 0;
-}
-aside {
-    display: inline-block; width: 28%; vertical-align: top; background-color: lightyellow; padding: 10px; margin: 12px 0; border: 1px solid gray;
-}
-h2 {
-    color: blue; font-size: 20px; text-decoration: underline; margin: 4px 0 10px 0;
-}
-h3 {
-    color: navy; font-size: 16px; margin: 8px 0;
-}
-.voiture {
-    display: inline-block; width: 29%; vertical-align: top; border: 1px solid gray; padding: 8px; margin: 6px 1%; background-color: white;
-}
-.voiture figure {
-    margin: 0; text-align: center;
-}
-.voiture img {
-    width: 100%; height: 130px; object-fit: cover; border: 1px solid black; display: block;
-}
-figcaption {
-    font-size: 12px; font-style: italic; color: gray;
-}
-.prix {
-    font-weight: bold; color: red;
-}
-.btn {
-    background-color: lightblue; color: black; font-weight: bold; padding: 5px 10px; border: 1px solid blue; text-decoration: none;
-}
-table {
-    width: 100%; border-collapse: collapse; margin: 10px 0;
-}
-caption {
-    caption-side: top; font-weight: bold; padding: 4px;
-}
-th, td {
-    border: 1px solid black; padding: 6px; text-align: left;
-}
-th {
-    background-color: lightblue;
-}
-.form-tab td {
-    border: 0; padding: 4px;
-}
-fieldset {
-    border: 1px solid gray; padding: 10px; margin: 10px 0; background-color: #fafafa;
-}
-legend {
-    font-weight: bold; color: navy; background-color: lightblue; padding: 2px 6px;
-}
-input, select, textarea {
-    font-family: Arial; font-size: 14px; padding: 4px; border: 1px solid gray;
-}
-video, audio, .img-map {
-    max-width: 100%; display: block; margin: 10px auto;
-}
-video, .img-map {
-    border: 2px solid blue;
-}
-iframe {
-    width: 100%; height: 300px; border: 1px solid black;
-}
-.msg {
-    padding: 8px; margin: 8px 0; border: 1px solid blue; background-color: #e6f2ff;
-}
-.err {
-    padding: 8px; margin: 8px 0; border: 1px solid red; background-color: #ffe6e6; color: red;
-}
-.ok {
-    padding: 8px; margin: 8px 0; border: 1px solid green; background-color: #e6ffe6; color: green;
-}
-footer {
-    background-color: lightgray; text-align: center; padding: 10px; border: 1px solid gray; margin: 16px 0 0 0;
-}
+body { background-color: #f2f2f2; }
+header { background-color: lightblue; color: navy; border: 2px solid blue; }
+section { background-color: white; border: 1px solid gray; }
+aside { background-color: lightyellow; border: 1px solid gray; }
+h2 { color: blue; text-decoration: underline; }
+h3 { color: navy; }
+.card img { height: 160px; object-fit: cover; }
+.prix { font-weight: bold; color: red; }
+table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+th, td { border: 1px solid black; padding: 6px; }
+th { background-color: lightblue; }
+fieldset { border: 1px solid gray; padding: 12px; background-color: #fafafa; }
+legend { font-weight: bold; color: navy; }
+video, audio, .img-map { max-width: 100%; display: block; margin: 10px auto; }
+iframe { width: 100%; height: 280px; border: 1px solid black; }
+footer { background-color: lightgray; border: 1px solid gray; }
