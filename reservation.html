@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réservation - AutoLoc Tunisie</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="estimer()">
+    <header><h1>AutoLoc Tunisie</h1><p>Réservation, facturation et retour</p></header>
+    <nav>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="reservation.html">Réservation</a></li>
+            <li><a href="inscription.html">Inscription</a></li>
+            <li><a href="connexion.html">Connexion</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section>
+            <h2>Réserver une voiture</h2>
+            <form action="#" method="post" oninput="estimer()" onsubmit="return reserver()">
+                <fieldset>
+                    <legend>Location</legend>
+                    <table class="form-tab">
+                        <tr><td><label for="client">Client :</label></td><td><input type="text" id="client" required></td></tr>
+                        <tr><td><label for="veh">Voiture :</label></td><td>
+                            <select id="veh" onchange="estimer()">
+                                <option value="clio">Renault Clio 5 (90 DT/j)</option>
+                                <option value="duster">Dacia Duster (145 DT/j)</option>
+                                <option value="passat">Volkswagen Passat (190 DT/j)</option>
+                            </select>
+                        </td></tr>
+                        <tr><td><label for="jours">Jours :</label></td><td><input type="number" id="jours" min="1" max="30" value="3"></td></tr>
+                        <tr><td>Options :</td><td>
+                            <input type="checkbox" id="gps" onchange="estimer()"> GPS (+15 DT/j)
+                            <input type="checkbox" id="assur" onchange="estimer()"> Assurance (+25 DT/j)
+                        </td></tr>
+                        <tr><td>Estimation HT :</td><td><output id="est">270 DT</output></td></tr>
+                        <tr><td></td><td><input type="submit" value="Confirmer" class="btn"></td></tr>
+                    </table>
+                </fieldset>
+            </form>
+            <div id="facture"></div>
+            <table>
+                <thead><tr><th>Facture</th><th>Client</th><th>Voiture</th><th>Durée</th><th>TTC</th><th>Action</th></tr></thead>
+                <tbody id="listeRes">
+                    <tr><td>FAC-1000</td><td>Ben Ali Ahmed</td><td>Renault Clio 5</td><td>3 j</td><td>321.30 DT</td><td><button type="button" onclick="supprimerLigne(this)">Supprimer</button></td></tr>
+                </tbody>
+            </table>
+        </section>
+        <section>
+            <h2>Rendre une voiture</h2>
+            <form action="#" method="post" onsubmit="return rendre()">
+                <fieldset>
+                    <legend>Retour</legend>
+                    <table class="form-tab">
+                        <tr><td><label for="codeRet">N&deg; Facture :</label></td><td><input type="text" id="codeRet" placeholder="FAC-1000" required></td></tr>
+                        <tr><td>État :</td><td>
+                            <input type="radio" name="etat" value="bon" checked> Bon
+                            <input type="radio" name="etat" value="rayure"> Rayure (+120 DT)
+                            <input type="radio" name="etat" value="dommage"> Dommage (+350 DT)
+                        </td></tr>
+                        <tr><td><label for="retard">Jours retard :</label></td><td><input type="number" id="retard" min="0" max="15" value="0"></td></tr>
+                        <tr><td></td><td><button type="submit" class="btn">Valider retour</button></td></tr>
+                    </table>
+                </fieldset>
+            </form>
+            <div id="resRet"></div>
+        </section>
+    </main>
+    <footer><p><strong>AutoLoc Tunisie</strong> &copy; 2026 - <small>Réalisé par : Étudiant(e)</small></p></footer>
+    <script src="script.js"></script>
+</body>
+</html>

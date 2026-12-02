@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - AutoLoc Tunisie</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header><h1>AutoLoc Tunisie</h1><p>Inscription client</p></header>
+    <nav>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="reservation.html">Réservation</a></li>
+            <li><a href="inscription.html">Inscription</a></li>
+            <li><a href="connexion.html">Connexion</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section>
+            <h2>Créer un compte</h2>
+            <p><label for="prog">Progression :</label> <progress id="prog" value="0" max="100"></progress></p>
+            <form action="#" method="post" onsubmit="return verifInscription()">
+                <fieldset>
+                    <legend>Informations</legend>
+                    <table class="form-tab">
+                        <tr><td><label for="nom">Nom :</label></td><td><input type="text" id="nom" required onchange="majProg()"></td></tr>
+                        <tr><td><label for="prenom">Prénom :</label></td><td><input type="text" id="prenom" required onchange="majProg()"></td></tr>
+                        <tr><td><label for="email">E-mail :</label></td><td><input type="email" id="email" required onchange="majProg()"></td></tr>
+                        <tr><td><label for="age">Âge :</label></td><td><input type="number" id="age" min="21" max="80" required onchange="majProg()"></td></tr>
+                        <tr><td><label for="naiss">Naissance :</label></td><td><input type="date" id="naiss"></td></tr>
+                        <tr><td><label for="mdp">Mot de passe :</label></td><td><input type="password" id="mdp" minlength="6" required onchange="majProg()"></td></tr>
+                        <tr><td>Permis :</td><td><input type="radio" name="permis" value="B" checked> B <input type="radio" name="permis" value="BE"> B+E</td></tr>
+                        <tr><td><label for="ville">Ville :</label></td><td>
+                            <select id="ville">
+                                <optgroup label="Tunisie"><option>Tunis</option><option>Sousse</option><option>Sfax</option></optgroup>
+                                <optgroup label="France"><option>Paris</option><option>Lyon</option></optgroup>
+                            </select>
+                        </td></tr>
+                        <tr><td><label for="rem">Remarque :</label></td><td><textarea id="rem" rows="3" cols="28"></textarea></td></tr>
+                        <tr><td></td><td><input type="submit" value="S'inscrire" class="btn"> <input type="reset" value="Annuler"></td></tr>
+                    </table>
+                </fieldset>
+            </form>
+            <div id="resIns"></div>
+        </section>
+    </main>
+    <footer><p><strong>AutoLoc Tunisie</strong> &copy; 2026 - <small>Réalisé par : Étudiant(e)</small></p></footer>
+    <script src="script.js"></script>
+</body>
+</html>

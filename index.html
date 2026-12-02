@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoLoc Tunisie</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="haut">
+        <h1>AutoLoc Tunisie</h1>
+        <p>Location de voitures en Tunisie</p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="#catalogue">Voitures</a></li>
+            <li><a href="#tarifs">Tarifs</a></li>
+            <li><a href="#medias">Médias</a></li>
+            <li><a href="reservation.html">Réservation</a></li>
+            <li><a href="inscription.html">Inscription</a></li>
+            <li><a href="connexion.html">Connexion</a></li>
+        </ul>
+    </nav>
+    <main>
+        <div class="gauche">
+            <section>
+                <h2>Présentation</h2>
+                <p><strong>AutoLoc Tunisie</strong> loue des voitures pour vos déplacements. Promo : <del>105 DT</del> <ins><mark>90 DT/jour</mark></ins> sur la Clio 5.</p>
+                <ol>
+                    <li>S'inscrire sur le site.</li>
+                    <li>Choisir une voiture.</li>
+                    <li>Réserver et obtenir la facture.</li>
+                </ol>
+            </section>
+        </div>
+        <aside>
+            <h3>Infos &amp; Fichiers</h3>
+            <dl>
+                <dt><strong>Adresse</strong></dt><dd>Avenue Habib Bourguiba, Tunis</dd>
+                <dt><strong>Horaires</strong></dt><dd>08h00 - 20h00</dd>
+            </dl>
+            <ul>
+                <li><a href="docs/catalogue_caracteristiques.pdf" download>Caractéristiques (PDF)</a></li>
+                <li><a href="docs/grille_tarifs_2026.pdf" download>Tarifs 2026 (PDF)</a></li>
+                <li><a href="docs/conditions_location.pdf" download>Conditions (PDF)</a></li>
+            </ul>
+        </aside>
+        <section id="catalogue">
+            <h2>Nos voitures</h2>
+            <p>
+                <label for="rech">Chercher :</label>
+                <input type="text" id="rech" placeholder="Modèle..." onkeyup="filtrer()">
+                <label for="cat">Catégorie :</label>
+                <select id="cat" onchange="filtrer()">
+                    <option value="toutes">Toutes</option>
+                    <option value="citadine">Citadine</option>
+                    <option value="suv">SUV</option>
+                    <option value="berline">Berline</option>
+                </select>
+                <span id="nbRes">Résultats : 3</span>
+            </p>
+            <article class="voiture" data-cat="citadine">
+                <figure><img src="images/clio5.jpg" alt="Renault Clio 5"><figcaption>Renault Clio 5</figcaption></figure>
+                <h3>Renault Clio 5</h3>
+                <p>Citadine, 5 places, boîte manuelle.</p>
+                <p class="prix">90 DT / jour</p>
+                <button type="button" class="btn" onclick="choisir('Renault Clio 5', 90)">Réserver</button>
+            </article>
+            <article class="voiture" data-cat="suv">
+                <figure><img src="images/duster.jpg" alt="Dacia Duster"><figcaption>Dacia Duster</figcaption></figure>
+                <h3>Dacia Duster</h3>
+                <p>SUV, 5 places, grand coffre.</p>
+                <p class="prix">145 DT / jour</p>
+                <button type="button" class="btn" onclick="choisir('Dacia Duster', 145)">Réserver</button>
+            </article>
+            <article class="voiture" data-cat="berline">
+                <figure><img src="images/passat.jpg" alt="Volkswagen Passat"><figcaption>Volkswagen Passat</figcaption></figure>
+                <h3>Volkswagen Passat</h3>
+                <p>Berline, boîte automatique.</p>
+                <p class="prix">190 DT / jour</p>
+                <button type="button" class="btn" onclick="choisir('Volkswagen Passat', 190)">Réserver</button>
+            </article>
+        </section>
+        <section id="tarifs">
+            <h2>Tableau des tarifs</h2>
+            <table>
+                <caption>Prix HT (TVA 19%)</caption>
+                <thead>
+                    <tr><th rowspan="2">Catégorie</th><th rowspan="2">Modèle</th><th colspan="2">Tarif (DT)</th></tr>
+                    <tr><th>Jour</th><th>Semaine</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Citadine</td><td>Renault Clio 5</td><td>90 DT</td><td>590 DT</td></tr>
+                    <tr><td>SUV</td><td>Dacia Duster</td><td>145 DT</td><td>950 DT</td></tr>
+                    <tr><td>Berline</td><td>Volkswagen Passat</td><td>190 DT</td><td>1250 DT</td></tr>
+                </tbody>
+                <tfoot><tr><td colspan="4">Émission moyenne : 115 g CO<sub>2</sub>/km.</td></tr></tfoot>
+            </table>
+        </section>
+        <section id="medias">
+            <h2>Médias et image réactive</h2>
+            <video controls width="500" poster="images/poster_flotte.jpg">
+                <source src="videos/presentation_flotte.mp4" type="video/mp4">
+                Vidéo non supportée.
+            </video>
+            <audio controls>
+                <source src="sons/accueil_agence.mp3" type="audio/mp3">
+                Audio non supporté.
+            </audio>
+            <p>Cliquez sur le moteur, l'habitacle ou le coffre :</p>
+            <img src="images/schema_voiture.png" alt="Schéma voiture" usemap="#zones" class="img-map" width="540" height="220">
+            <map name="zones">
+                <area shape="rect" coords="10,40,170,190" href="#medias" alt="Moteur" onclick="infoZone('moteur')">
+                <area shape="circle" coords="270,110,80" href="#medias" alt="Habitacle" onclick="infoZone('habitacle')">
+                <area shape="rect" coords="370,40,530,190" href="#medias" alt="Coffre" onclick="infoZone('coffre')">
+            </map>
+            <p id="zoneInfo" class="msg">Cliquez sur une zone.</p>
+            <p><a href="connexion.html" target="apercu" class="btn">Connexion</a> <a href="inscription.html" target="apercu" class="btn">Inscription</a></p>
+            <iframe src="connexion.html" name="apercu" title="Accès rapide"></iframe>
+            <p><a href="#haut">Retour en haut</a></p>
+        </section>
+    </main>
+    <footer>
+        <p><strong>AutoLoc Tunisie</strong> &copy; 2026 - <small>Réalisé par : Étudiant(e)</small> - <a href="mailto:contact@autoloc-tunisie.tn">Contact</a></p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

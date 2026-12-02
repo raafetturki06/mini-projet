@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - AutoLoc Tunisie</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header><h1>AutoLoc Tunisie</h1><p>Connexion</p></header>
+    <nav>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="reservation.html">Réservation</a></li>
+            <li><a href="inscription.html">Inscription</a></li>
+            <li><a href="connexion.html">Connexion</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section>
+            <h2>Authentification</h2>
+            <form action="#" method="post" onsubmit="return verifConnexion()">
+                <fieldset>
+                    <legend>Identifiants</legend>
+                    <table class="form-tab">
+                        <tr><td><label for="emailC">E-mail :</label></td><td><input type="email" id="emailC" required></td></tr>
+                        <tr><td><label for="mdpC">Mot de passe :</label></td><td><input type="password" id="mdpC" minlength="6" required></td></tr>
+                        <tr><td></td><td><button type="submit" class="btn">Se connecter</button> <button type="button" onclick="aideMdp()">Mot de passe oublié</button></td></tr>
+                    </table>
+                </fieldset>
+            </form>
+            <div id="resCon"></div>
+            <p>Pas de compte ? <a href="inscription.html">S'inscrire</a></p>
+        </section>
+    </main>
+    <footer><p><strong>AutoLoc Tunisie</strong> &copy; 2026 - <small>Réalisé par : Étudiant(e)</small></p></footer>
+    <script src="script.js"></script>
+</body>
+</html>
